@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-primary">📊 Reportes Generales</h2>
+    <div class="row mb-5">
+        
+        <div class="col-md-4">
+            <div class="card text-white bg-info mb-3 shadow">
+                <div class="card-header">Total Productos</div>
+                <div class="card-body">
+                    <h1 class="card-title display-4">{{ total_productos }}</h1>
+                    <p class="card-text">Total de ítems en el catálogo de productos.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3 shadow">
+                <div class="card-header">Total Servicios</div>
+                <div class="card-body">
+                    <h1 class="card-title display-4">{{ total_servicios }}</h1>
+                    <p class="card-text">Total de ítems en el catálogo de servicios.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-warning mb-3 shadow">
+                <div class="card-header">Total Stock</div>
+                <div class="card-body">
+                    <h1 class="card-title display-4">{{ total_stock }}</h1>
+                    <p class="card-text">Suma total de unidades de todos los productos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <h3 class="mb-3 mt-4 text-dark">📦 Detalle de Productos</h3>
+    {% if productos %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover shadow-sm">
+            <thead class="thead-dark">
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col" class="text-center">Cantidad (Stock)</th>
+                    <th scope="col" class="text-right">Precio Unitario</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in productos %}
+                <tr>
+                    <th scope="row">{{ loop.index }}</th>
+                    <td>{{ p.nombre }}</td>
+                    <td class="text-center">
+                        <span class="badge badge-pill 
+                            {% if p.cantidad <= 5 %}badge-danger{% elif p.cantidad <= 20 %}badge-warning{% else %}badge-info{% endif %}">
+                            {{ p.cantidad }}
+                        </span>
+                    </td>
+                    <td class="text-right"><strong>${{ p.precio | floatformat:2 }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="alert alert-light" role="alert">No hay productos registrados.</div>
+    {% endif %}
+
+    <hr>
+
+    <h3 class="mb-3 mt-4 text-dark">⚙️ Detalle de Servicios</h3>
+    {% if servicios %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped shadow-sm">
+            <thead class="bg-light">
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Nombre del Servicio</th>
+                    <th scope="col" class="text-right">Precio Fijo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in servicios %}
+                <tr>
+                    <th scope="row">{{ loop.index }}</th>
+                    <td>{{ s.nombre }}</td>
+                    <td class="text-right"><strong>${{ s.precio | floatformat:2 }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="alert alert-light" role="alert">No hay servicios registrados.</div>
+    {% endif %}
+
+</div>
+{% endblock %}
